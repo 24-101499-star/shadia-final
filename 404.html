@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 — Shadia</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:var(--red);min-height:100svh;overflow:hidden}
+.lost{position:relative;height:100svh}
+.lost .halo{width:min(40vw,440px);aspect-ratio:1;left:30%;top:52%;translate:-50% -50%}
+.lost .who{position:absolute;left:30%;top:52%;height:72vh;translate:-50% -50%;z-index:4;filter:grayscale(1) contrast(1.15) drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.lost .reel{position:absolute;right:6%;top:8%;width:min(22vw,260px);z-index:3}
+.lost .clock{position:absolute;left:4%;top:6%;width:min(14vw,170px);rotate:-12deg;z-index:5}
+.lost .paper{position:absolute;right:8%;top:24%;width:min(440px,46vw);aspect-ratio:798/855;display:flex;flex-direction:column;justify-content:center;padding:50px 46px;color:var(--ink);background:url(assets/collage/torn-white.webp) center/100% 100% no-repeat;rotate:2deg;z-index:6}
+.lost .paper .ar{font-size:clamp(70px,10vw,140px);color:var(--red);line-height:1}
+.lost .paper p{font-size:17px}
+.lost .paper a{display:inline-block;margin-top:8px;text-decoration:none}
+@media(max-width:700px){.lost .who{left:50%;height:50vh;top:36%}.lost .halo{left:50%;top:36%;width:70vw}.lost .paper{left:4vw;right:4vw;width:auto;top:auto;bottom:4vh}}
+</style>
+</head>
+<body>
+<main class="lost">
+  <div class="halo"></div>
+  <img class="who" src="assets/cutouts/cut-glasses.webp" alt="Shadia in glasses, looking for something">
+  <img class="reel" src="assets/collage/reel.webp" alt="">
+  <img class="clock" src="assets/collage/clock.webp" alt="">
+  <div class="paper">
+    <div class="ar">٤٠٤</div>
+    <p><b>الصفحة دي ضاعت من الأرشيف.</b><br>This frame was cut from the film. The page you asked for is not in the exhibition.</p>
+    <a class="tag y" href="index.html">ارجع للمعرض<small>BACK TO THE EXHIBITION</small></a>
+  </div>
+</main>
+</body>
+</html>
