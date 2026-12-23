@@ -3,57 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shadia — The Woman Between the Frames</title>
-<meta name="claude:search" content="An interactive collage exhibition about the Egyptian actress and singer Shadia, built from real magazine covers, film posters, record sleeves and vintage objects. Visitors tear a cinema ticket to enter, drag the cut-outs, turn a clock through her years, play her song from a radio, scratch a record, light posters with a projector and pull open a stage curtain. Looks like an Egyptian cinema-magazine collage poster in red, yellow and black.">
+<title>شادية — The Woman Between the Frames</title>
+<meta name="description" content="An interactive digital collage exhibition celebrating the Egyptian actress and singer Shadia (1931–2017), powered by Three.js and GSAP.">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/direction.css">
 </head>
 <body>
-<div class="film-grain" aria-hidden="true"></div><div class="progress-line" aria-hidden="true"></div>
-<div id="loader" role="dialog" aria-label="Loading: enter Shadia's mind">
-  <h1><span class="ar">ادخل عقل شادية</span><span class="en">ENTER SHADIA'S MIND</span></h1>
+
+
+<div id="gl-bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<!-- FLOATING CHAPTER HUD -->
+<div class="chapter-hud" id="chapterHud" aria-hidden="true">
+  <b id="chapNum">01 / 08</b>
+  <i class="sep"></i>
+  <span id="chapName">المدخل</span>
+</div>
+
+<!-- LOADER: ENTER SHADIA'S MEMORIES -->
+<div id="loader" role="dialog" aria-label="Loading: enter Shadia's memories">
+  <h1><span class="ar">ادخل ذكرياتها</span><span class="en">ENTER SHADIA'S MEMORIES</span></h1>
   <div class="mind" id="mind">
     <div class="halo"></div>
     <div class="hole" id="hole"></div>
     <div class="mems" id="mems" aria-hidden="true"></div>
     <img class="sticker bottom" id="sBottom" src="assets/cutouts/cut-colour.webp" alt="Shadia, cut out as a paper sticker">
     <img class="sticker top" id="sTop" src="assets/cutouts/cut-colour.webp" alt="">
-    <button class="face" id="face" aria-label="Enter Shadia's mind" disabled></button>
+    <button class="face" id="face" aria-label="Enter Shadia's memories" disabled></button>
   </div>
   <div class="count"><b id="cnt">00</b><span id="cntl">memories gathering</span></div>
-  <span class="tag y tear" id="tearHint">ادخل عقلها<small>CLICK TO STEP INSIDE HER MIND</small></span>
+  <button type="button" class="tag y tear" id="tearHint" disabled>ادخل ذكرياتها<small>CLICK TO STEP INSIDE</small></button>
+  <div class="loader-bar" aria-hidden="true"><i id="loadFill"></i></div>
   <div class="pupil" id="pupil"></div>
 </div>
 
 <div id="vortex" aria-hidden="true"><div class="vy" id="vy">1947</div></div>
 
 <header class="top">
-  <a class="brand" href="#enter">شادية</a>
-  <nav aria-label="Rooms">
-    <a href="#fatma">الساعة</a><a href="#coquette">الدلوعة</a><a href="#voice">الصوت</a><a href="#scenes">مشاهد</a><a href="#mahfouz">محفوظ</a><a href="#stage">المسرح</a><a href="#farewell">الوداع</a><a href="#archive">الأرشيف</a>
+  <a class="brand" href="#enter">شادية<small>1931–2017</small></a>
+  <nav aria-label="Exhibition rooms">
+    <a href="#fatma">الساعة</a>
+    <a href="#coquette">الدلوعة</a>
+    <a href="#voice">الصوت</a>
+    <a href="#scenes">مشاهد</a>
+    <a href="#mahfouz">محفوظ</a>
+    <a href="#stage">المسرح</a>
+    <a href="#farewell">الوداع</a>
+    <a href="#archive">الأرشيف</a>
+    <a href="404.html">٤٠٤</a>
   </nav>
+  <button class="mood-btn" id="moodBtn" type="button" title="Switch cinema mood" aria-label="Switch cinema mood">VELVET</button>
 </header>
 
-<div class="sound" id="sound">
-  <span class="lab">وحياة عينيك<small id="sndState">PRESS THE RECORD</small></span>
+<!-- BACKGROUND MUSIC CONTROL (starts only on user click) -->
+<div class="sound" id="sound" aria-label="Background music controls">
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <span class="lab">وحياة عينيك<small id="sndState">PRESS TO PLAY</small></span>
+  <button class="mute-btn" id="muteBtn" aria-label="Mute audio" aria-pressed="false" title="Mute / Unmute">VOL</button>
   <button class="rec" id="recBtn" aria-label="Play وحياة عينيك"><img src="assets/collage/vinyl.webp" alt=""></button>
 </div>
+
 <main>
-    <section class="stage" id="enter" data-room="enter">
+
+<!-- 1 · HERO -->
+<section class="stage" id="enter" data-room="enter">
+  <div class="rays" aria-hidden="true"></div>
   <img class="drape dl" src="assets/collage/drape-left.webp" alt=""><img class="drape dr" src="assets/collage/drape-right.webp" alt="">
   <div class="halo"></div>
   <img class="hero-cut" id="heroCut" src="assets/cutouts/cut-redscarf.webp" alt="Shadia in a scarf, 1950s portrait">
   <div class="head"><span class="ar">شادية</span><span class="en">THE WOMAN BETWEEN THE FRAMES</span></div>
-  <div class="note"><h1>The woman between the frames</h1><p>Fatma Ahmed Kamal Shaker became Shadia: more than 110 films, some 500 songs, one play. Drag the cut-outs, they are yours to rearrange.</p></div>
-  <div class="tags"><span class="tag">دلوعة السينما<small>THE DARLING OF THE SCREEN</small></span><span class="tag y">معبودة الجماهير<small>IDOL OF THE MASSES</small></span><span class="tag">قيثارة الغناء<small>THE LYRE OF ARABIC SONG</small></span></div>
+  <div class="note editorial-card">
+    <span class="kicker">DIGITAL EXHIBITION</span>
+    <h1>The woman between the frames</h1>
+    <p>Fatma Ahmed Kamal Shaker became Shadia: more than 110 films, some 500 songs, and one unforgettable play. Drag the cut-outs — they are yours to rearrange.</p>
+  </div>
+  <div class="tags">
+    <span class="tag">دلوعة السينما<small>THE DARLING OF THE SCREEN</small></span>
+    <span class="tag y">معبودة الجماهير<small>IDOL OF THE MASSES</small></span>
+    <span class="tag">قيثارة الغناء<small>THE LYRE OF ARABIC SONG</small></span>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i><span>SCROLL</span></div>
 </section>
-</main>
+
+<!-- KINETIC MARQUEE -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span>دلوعة السينما</span><i></i><b>110+ FILMS</b><i></i>
+    <span>معبودة الجماهير</span><i></i><b>500+ SONGS</b><i></i>
+    <span>قيثارة الغناء العربي</span><i></i><b>RAYA WA SAKINA · 1980</b><i></i>
+    <span>يا حبيبتي يا مصر</span><i></i><b>NAGUIB MAHFOUZ MUSE</b><i></i>
+    <span>دلوعة السينما</span><i></i><b>110+ FILMS</b><i></i>
+    <span>معبودة الجماهير</span><i></i><b>500+ SONGS</b><i></i>
+    <span>قيثارة الغناء العربي</span><i></i><b>RAYA WA SAKINA · 1980</b><i></i>
+    <span>يا حبيبتي يا مصر</span><i></i><b>NAGUIB MAHFOUZ MUSE</b><i></i>
+  </div>
+</div>
+
+<!-- 2 · FATMA: the clock -->
 <section class="stage" id="fatma" data-room="clock">
   <svg class="trail" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><mask id="trailMask" maskUnits="userSpaceOnUse"><path id="trailReveal" d="M120 200 C 260 260, 120 420, 300 470 S 560 330, 640 240 S 820 120, 980 210 S 1100 560, 900 700 S 640 860, 1380 820" fill="none" stroke="#fff" stroke-width="14"/></mask></defs>
-    <path id="trail" d="M120 200 C 260 260, 120 420, 300 470 S 560 330, 640 240 S 820 120, 980 210 S 1100 560, 900 700 S 640 860, 1380 820" fill="none" stroke="#d1202a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 14" mask="url(#trailMask)"/>
-    <g class="knots" fill="#d1202a"><circle cx="300" cy="470" r="8"/><circle cx="640" cy="240" r="8"/><circle cx="980" cy="210" r="8"/><circle cx="900" cy="700" r="8"/></g>
+    <path id="trail" d="M120 200 C 260 260, 120 420, 300 470 S 560 330, 640 240 S 820 120, 980 210 S 1100 560, 900 700 S 640 860, 1380 820" fill="none" stroke="#f4c20d" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.1 14" mask="url(#trailMask)"/>
+    <g class="knots" fill="#c81922"><circle cx="300" cy="470" r="8"/><circle cx="640" cy="240" r="8"/><circle cx="980" cy="210" r="8"/><circle cx="900" cy="700" r="8"/></g>
   </svg>
   <img class="trail-rose" id="trailRose" src="assets/collage/roses.webp" alt="">
   <div class="head"><span class="ar">لفّ الساعة</span><span class="en">TURN THE CLOCK · 1931 — 2017</span></div>
@@ -68,15 +123,49 @@
   <img class="rose-f" src="assets/collage/roses-bunch.webp" alt="">
 </section>
 
+<!-- LEGACY STATS / KEY ACHIEVEMENTS -->
+<section id="legacy" data-room="clock" aria-label="Key achievements">
+  <div class="legacy-grid">
+    <div class="stat-card" data-wm="01">
+      <span class="num" data-count="110" data-suffix="+">110+</span>
+      <span class="ar">فيلم سينمائي</span>
+      <p>From light musicals of the 1950s to fierce literary dramas of the 1960s.</p>
+    </div>
+    <div class="stat-card" data-wm="02">
+      <span class="num" data-count="500" data-suffix="+">500+</span>
+      <span class="ar">أغنية خالدة</span>
+      <p>Collaborations with Kamal El-Tawil, Baligh Hamdy, and Mounir Mourad.</p>
+    </div>
+    <div class="stat-card" data-wm="03">
+      <span class="num" data-count="1" data-suffix="">1</span>
+      <span class="ar">مسرحية واحدة</span>
+      <p>Raya wa Sakina (1980), her sole stage play — and an instant classic.</p>
+    </div>
+    <div class="stat-card" data-wm="04">
+      <span class="num" data-count="38" data-suffix="">38</span>
+      <span class="ar">عاماً من الفن</span>
+      <p>Retiring at her peak in the mid-1980s on her own graceful terms.</p>
+    </div>
+  </div>
+  <div class="fact-bar" aria-live="polite">
+    <div class="fact-txt">
+      <span class="fact-lbl">ARCHIVE FUN FACT · حقيقة من الأرشيف</span>
+      <p id="factText">Her screen name “Shadia” was inspired by a joyful singing bird — chosen when she made her debut at just sixteen years old.</p>
+    </div>
+    <button type="button" id="nextFactBtn">NEXT FACT →</button>
+  </div>
+</section>
 
+<!-- 3 · COQUETTE -->
 <section class="stage" id="coquette" data-room="coquette">
   <div class="film" aria-hidden="true"></div>
   <div class="track" id="track">
     <div class="head"><span class="ar">الدلوعة</span><span class="en">THE COQUETTE YEARS · 1947–1970s</span>
-      <p>Covers, posters and scenes from the years she sang and flirted through musicals and comedies. Tap a print to open it, drag the cut-outs.</p></div>
+      <p>Covers, posters, and scenes from the years she sang and charmed through golden-age musicals and comedies. Tap a print to open it, drag the cut-outs.</p></div>
   </div>
 </section>
 
+<!-- 4 · VOICE -->
 <section class="stage" id="voice" data-room="voice">
   <div class="head"><span class="ar">وحياة عينيك</span><span class="en">THE VOICE · MUSIC BY KAMAL EL-TAWIL</span></div>
   <div class="halo"></div>
@@ -87,27 +176,28 @@
   <div class="vinyl-label" id="vlabel"></div>
   <span class="hint play-hint">PRESS THE RADIO</span>
   <div class="info"><span class="tag y">اضغط على الراديو<small>PRESS THE RADIO · SPIN THE RECORD</small></span>
-    <p id="sndStatus" role="status">Shadia's own recording. It keeps playing while you walk through the rooms.</p></div>
+    <p id="sndStatus" role="status">Shadia's own recording. Low volume by default — keeps playing as you explore.</p></div>
   <div class="songs" id="songs"></div>
 </section>
 
-
+<!-- 4b · SCENES: crossing film strips -->
 <section class="stage" id="scenes" data-room="scenes">
   <div class="xs a"><div class="strip" id="stripA"></div></div>
   <div class="xs b"><div class="strip" id="stripB"></div></div>
   <div class="head"><span class="ar">مشاهد</span><span class="en">SCENES · FROM HER FILMS</span></div>
+  <div class="film-badge" aria-hidden="true"><i></i><span>35MM ARCHIVE</span></div>
   <div class="bubble b1" id="bub1"></div>
 </section>
 
-
+<!-- 5 · MAHFOUZ -->
 <section class="stage" id="mahfouz" data-room="mahfouz">
   <div class="dark" id="dark"></div>
   <img class="projector" src="assets/collage/projector.webp" alt="A film projector: click it to switch the light">
-  <div class="quote"><div class="ar" id="mq"></div><p id="mqe"></p><small id="mqw"></small></div>
+  <div class="quote editorial-card"><div class="ar" id="mq"></div><p id="mqe"></p><small id="mqw"></small></div>
   <div class="head"><span class="ar">مع نجيب محفوظ</span><span class="en">MOVE THE LIGHT · THE DRAMAS</span></div>
 </section>
 
-
+<!-- 6 · STAGE -->
 <section class="stage" id="stage" data-room="stage">
   <div class="back">
     <div class="frame"><img class="p" src="assets/shadia/kawakib-1981.jpg" alt="Al-Kawakib cover, July 1981"><img class="f" src="assets/collage/frame-rect.webp" alt=""></div>
@@ -119,33 +209,99 @@
   <img class="poster" src="assets/shadia/posters/tasalni.jpg" alt="Poster: La Tas'alni Man Ana, 1984">
   <div class="later" id="later"></div>
   <div class="c l" id="cl" role="button" aria-label="Drag the curtain open"></div><div class="c r" id="cr" aria-hidden="true"></div>
-    <span class="tag y pull" id="pull">اسحب الستارة<small>PULL THE CURTAIN</small></span>
+  <span class="tag y pull" id="pull">اسحب الستارة<small>PULL THE CURTAIN</small></span>
 </section>
 
-
+<!-- 7 · FAREWELL -->
 <section class="stage" id="farewell" data-room="farewell">
   <img class="obit" data-mem="obituary-2017" src="assets/shadia/obituary-2017.jpg" alt="Los Angeles Times obituary, 2017">
   <div class="halo"></div>
   <img class="late" src="assets/cutouts/cut-late.webp" alt="Shadia in her later years">
   <img class="rframe" src="assets/collage/frame-round.webp" alt="">
   <div class="head"><span class="ar">الوداع</span><span class="en">1931 — 2017</span></div>
-  <div class="facts"><p>She stepped away in the mid-1980s and lived out of public view, caring for orphans.</p><p>She died in Cairo on 28 November 2017, aged 86.</p></div>
+  <div class="facts">
+    <p>She stepped away in the mid-1980s and lived out of public view, dedicating her life to caring for orphans.</p>
+    <p>She died in Cairo on 28 November 2017, aged 86 — leaving behind a cinema legacy that never fades.</p>
+  </div>
 </section>
-<section id="archive">
+
+<!-- 8 · ARCHIVE -->
+<section id="archive" data-room="archive">
   <div class="head"><span class="ar">الأرشيف</span><span class="en">THE ARCHIVE · EVERY PICTURE IN THIS EXHIBITION</span></div>
   <div class="board" id="board"></div>
-  <div class="src">
+  <div class="src editorial-card">
     <h3>المصادر · Sources</h3>
-    <p>Photographs, covers, posters, record sleeves and the recording were supplied by the exhibition owner. Collage objects (clocks, curtains, records, frames, paper, tape, flowers) come from Pinterest pins, each listed with its link in docs/ASSETS.md; their rights were not verified, so this is a private, non-commercial study project. Facts come from Al Jazeera's encyclopedia, Ahram Online, Ahram Gate, elcinema, Wikipedia and the AP obituary.</p>
+    <p>Photographs, covers, posters, record sleeves, and the recording were supplied by the exhibition owner. Collage objects (clocks, curtains, records, frames, tape, flowers) are used strictly for this private, non-commercial study project. Biographical facts draw from Al Jazeera's encyclopedia, Ahram Online, Ahram Gate, elcinema, Wikipedia, and the Associated Press obituary.</p>
   </div>
 </section>
 </main>
 
-<footer class="cinema-footer" id="credits">
-<canvas id="credits3d" aria-hidden="true"></canvas><img class="footer-reel" src="assets/collage/reel.webp" alt=""><img class="footer-portrait" src="assets/cutouts/cut-necklace.webp" alt="">
-<div class="footer-copy"><span class="credits">THE FINAL FRAME / 1931 — 2017</span><div class="ar">والحكاية مستمرة</div><p>The curtain falls. The frames remain.</p><div class="footer-links"><a href="#enter">Replay the exhibition ↗</a><a href="#archive">Explore the archive ↗</a></div><small>Shadia · A private exhibition made for study.</small></div></footer>
+<!-- GRAND FINALE CREATIVE FOOTER -->
+<footer class="finale" id="footer">
+  <div class="finale-spotlight" aria-hidden="true"></div>
+  <img class="finale-roses" src="assets/collage/roses-bunch.webp" alt="">
+  <div class="finale-top">
+    <div class="finale-title">
+      <span class="eyebrow">FINAL CURTAIN · الستارة الأخيرة</span>
+      <div class="ar">شادية ١٩٣١ – ٢٠١٧</div>
+      <div class="sub">The frames fade, the voice stays eternal.</div>
+    </div>
+    <a class="back-top-btn" href="#enter" id="backTopBtn" aria-label="Back to top">
+      <span class="ar">للأعلى</span>
+      <small>TOP ↑</small>
+    </a>
+  </div>
+  <div class="finale-grid">
+    <div class="finale-col">
+      <h4>ABOUT THE EXHIBITION · عن المعرض</h4>
+      <p>An interactive digital collage paying tribute to Fatma Ahmed Kamal Shaker — known to generations as Shadia. Built with archival Egyptian cinema imagery, Three.js golden-dust atmosphere, and GSAP motion choreography.</p>
+      <a class="finale-404" href="404.html">VISIT LOST FRAME 404 → صفحة مفقودة</a>
+    </div>
+    <div class="finale-col">
+      <h4>EXHIBITION ROOMS · القاعات</h4>
+      <ul class="finale-links">
+        <li><a href="#enter">المدخل</a></li>
+        <li><a href="#fatma">الساعة</a></li>
+        <li><a href="#coquette">الدلوعة</a></li>
+        <li><a href="#voice">الصوت</a></li>
+        <li><a href="#scenes">مشاهد</a></li>
+        <li><a href="#mahfouz">محفوظ</a></li>
+        <li><a href="#stage">المسرح</a></li>
+        <li><a href="#farewell">الوداع</a></li>
+        <li><a href="#archive">الأرشيف</a></li>
+        <li><a href="404.html">صفحة ٤٠٤</a></li>
+      </ul>
+    </div>
+    <div class="finale-col">
+      <h4>ARCHIVAL NOTES · بيانات</h4>
+      <div class="finale-meta">
+        <div><strong>Born:</strong> 8 February 1931 · Helmiya al-Gedida, Cairo</div>
+        <div><strong>Passed:</strong> 28 November 2017 · Aged 86</div>
+        <div><strong>Recording:</strong> Wahyat Einik · Kamal El-Tawil</div>
+        <div><strong>Interactive:</strong> Drag cut-outs, turn the clock, spin the vinyl, pull the curtain.</div>
+      </div>
+    </div>
+  </div>
+  <div class="finale-bottom">
+    <span>SHADIA · THE WOMAN BETWEEN THE FRAMES</span>
+    <span>PRIVATE STUDY EXHIBITION · THREE.JS + GSAP</span>
+  </div>
+</footer>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Memory"><div class="box"><img id="lbImg" alt=""><div><div class="ar" id="lbAr"></div><p id="lbT"></p><span class="tag">اضغط للرجوع<small>CLICK TO CLOSE</small></span></div></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Memory">
+  <div class="box">
+    <img id="lbImg" alt="">
+    <div>
+      <div class="ar" id="lbAr"></div>
+      <p id="lbT"></p>
+      <span class="tag y">اضغط للرجوع<small>CLICK TO CLOSE</small></span>
+    </div>
+  </div>
+</div>
+
+<!-- Three.js (graceful Canvas2D fallback built inside three-scene.js if offline) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+<script src="js/three-scene.js"></script>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
@@ -156,6 +312,5 @@
 <script src="vendor/MotionPathPlugin.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
-<script src="js/direction.js"></script>
 </body>
 </html>
